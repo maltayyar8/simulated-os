@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Web OS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🎧 Startup Sound -->
+<audio id="startupSound" src="startup.mp3"></audio>
+
+<!-- Login -->
+<div id="login">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Enter</button>
+</div>
+
+<!-- Desktop -->
+<div id="desktop" class="hidden">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <button onclick="toggleStart()">Start</button>
+        <button onclick="toggleTheme()">🌗 Theme</button>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="startMenu" class="hidden">
+        <div onclick="openApp('notepad')">📝 Notepad</div>
+        <div onclick="openApp('calculator')">🧮 Calculator</div>
+        <div onclick="openApp('clock')">⏰ Clock</div>
+    </div>
+
+    <h1>Welcome to My OS</h1>
+
+    <p>Student: Muath Alshehri , Abdulmohsen Altayyar </p>
+    <p>Supervised by: Dr. Mohamed El-Toukhy</p>
+
+    <!-- Apps -->
+    <div class="app" onclick="openApp('notepad')">📝 Notepad</div>
+    <div class="app" onclick="openApp('calculator')">🧮 Calculator</div>
+    <div class="app" onclick="openApp('clock')">⏰ Clock</div>
+
+    <!-- Notepad -->
+    <div id="notepad" class="window hidden">
+        <div class="title" onmousedown="dragStart(event, this.parentElement)">Notepad</div>
+        <textarea></textarea>
+        <button onclick="closeApp('notepad')">Close</button>
+    </div>
+
+    <!-- Calculator -->
+    <div id="calculator" class="window hidden">
+        <div class="title" onmousedown="dragStart(event, this.parentElement)">Calculator</div>
+        <input id="calcInput" type="text">
+        <button onclick="calculate()">=</button>
+        <button onclick="closeApp('calculator')">Close</button>
+    </div>
+
+    <!-- Clock -->
+    <div id="clock" class="window hidden">
+        <div class="title" onmousedown="dragStart(event, this.parentElement)">Clock</div>
+        <h2 id="time"></h2>
+        <button onclick="closeApp('clock')">Close</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Student: Muath Alshehri , Abdulmohsen Altayyar  | Supervised by: Dr. Mohamed El-Toukhy
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
